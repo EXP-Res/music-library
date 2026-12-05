@@ -34,15 +34,16 @@
 
 - 按分类浏览曲库，或按歌名、歌手和专辑搜索。
 - 支持播放队列、最近播放、收藏、随机播放、列表循环和单曲循环。收藏和播放记录保存在当前浏览器。
-- PC 端可在右侧查看同步歌词。手机端可通过底部播放器切歌、触屏拖动进度，并打开歌词弹层。
+- 滚动歌曲列表时，搜索栏和曲库表头会吸顶，播放中的实时频谱保持可见。
+- PC 端在右侧显示同步歌词。手机端可用底部播放器切歌、拖动进度和展开完整歌词。
 
 **桌面端**
 
-![电音放映室桌面端，左侧是曲库导航，中间是歌曲列表，右侧是正在播放与同步歌词](./images/player-desktop.png)
+![PC 端滚动播放时的吸顶表头、实时频谱和右侧同步歌词](./images/player-desktop.png)
 
 **手机端**
 
-<img src="./images/player-mobile.png" width="360" alt="电音放映室手机端，屏幕下方显示迷你播放器和导航">
+<img src="./images/player-mobile.png" width="360" alt="手机端滚动播放时的吸顶表头、实时频谱和底部播放器">
 
 GitHub Pages 从 `master` 发布网页。音频、专辑封面和歌词保存在 `custom` 分支的 `static/` 下，由播放器直接读取。提交新的歌曲后，[歌单更新工作流](https://github.com/EXP-Res/music-library/blob/custom/.github/workflows/update_music_list.yml) 会生成索引，将歌单 JSON 和播放器的歌单地址同步到 `master`。
 
