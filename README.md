@@ -7,7 +7,7 @@
 
 ## 0x00 前言
 
-个人用的音乐库 + 跨平台播放支持。
+个人音乐库，提供「电音放映室」网页播放器，也可通过 Docker、MusicPlayer2 和 mStream 播放。
 
 **禁止商用**！！！**禁止商用**！！！**禁止商用**！！！
 
@@ -20,24 +20,31 @@
 
 ## 0x10 前置准备
 
-1. 把音乐文件（暂时只支持 `*.mp3`）放到 [`static`](./static/) 下的任意子目录
+1. 把 MP3 文件放到 `custom` 分支的 `static/` 子目录
 2. 执行 `python -m pip install -r ./py/requirements.txt` 安装必要依赖
 3. 执行 `python ./py/fix_metadata.py` 自动修复音乐文件的元数据
-4. 执行 `python ./py/gen_music_list.py` 生成歌单 [`music_list.json`](./static/music_list.json)
+4. 执行 `python ./py/gen_music_list.py` 生成带时间戳的歌单 `static/music_list_*.json`，同时更新 `js/player.js` 中的歌单地址
 5. 执行 `python ./py/gen_login.py` 生成网页播放器的登录账密
 
 > 本地快速测试： `python -m http.server 8000` 可以搭建简单的 web 服务，然后访问 http://127.0.0.1:8000/ 即可
 
-## 0x20 Github Pages 在线播放器
+## 0x20 GitHub Pages 在线播放器
 
-1. 启动 Github Pages 即可
-2. 当上传新的音乐文件到 [`static`](./static/) 下，[update_music_list.yml](./.github/workflows/update_music_list.yml) 会自动刷新歌单，触发 Github Pages 刷新
-3. 访问 Github Pages 分配的域名，填入登录账密即可
+[打开电音放映室](https://exp-res.github.io/music-library/)，使用现有账号登录。
 
-![](./images/01.jpg)
+- 按分类浏览曲库，或按歌名、歌手和专辑搜索。
+- 支持播放队列、最近播放、收藏、随机播放、列表循环和单曲循环。收藏和播放记录保存在当前浏览器。
+- PC 端可在右侧查看同步歌词。手机端可通过底部播放器切歌、触屏拖动进度，并打开歌词弹层。
 
-> 此方式支持 PC 端和移动端
+**桌面端**
 
+![电音放映室桌面端，左侧是曲库导航，中间是歌曲列表，右侧是正在播放与同步歌词](./images/player-desktop.png)
+
+**手机端**
+
+<img src="./images/player-mobile.png" width="360" alt="电音放映室手机端，屏幕下方显示迷你播放器和导航">
+
+GitHub Pages 从 `master` 发布网页。音频、专辑封面和歌词保存在 `custom` 分支的 `static/` 下，由播放器直接读取。提交新的歌曲后，[歌单更新工作流](https://github.com/EXP-Res/music-library/blob/custom/.github/workflows/update_music_list.yml) 会生成索引，将歌单 JSON 和播放器的歌单地址同步到 `master`。
 
 ## 0x30 Docker 本地播放器
 
@@ -46,9 +53,7 @@
 3. 执行 [`bin/run.sh|ps1`](./bin/run.sh) 运行容器环境
 4. 访问 http://127.0.0.1:7080 ，填入登录账密即可
 
-![](./images/01.jpg)
-
-> 此方式是在本地模拟 Github Pages，一般用于调试代码
+Docker 使用同一套网页播放器，界面见上方截图。
 
 
 ## 0x40 MusicPlayer2 播放器
@@ -62,9 +67,9 @@
 
 ![](./images/04.jpg)
 
-之所以推荐这款软件，是因为可以很方便修改音乐文件的元数据、下载歌词和专辑封面图片，然后直接提供给 Github Pages 或 Docker 播放器使用
+之所以推荐这款软件，是因为可以很方便修改音乐文件的元数据、下载歌词和专辑封面图片，然后直接提供给 GitHub Pages 或 Docker 播放器使用
 
-> 更新元数据、歌词 或 封面图片后，需要重新生成歌单 [`music_list.json`](./static/music_list.json)
+> 更新元数据、歌词或封面后，需要重新生成带时间戳的歌单 `static/music_list_*.json`，同时更新 `js/player.js` 中的歌单地址
 
 
 ## 0x50 mStream 播放器
@@ -76,5 +81,5 @@
 
 ![](./images/05.jpg)
 
-> 只能在本地 PC 使用，除了支持自定义歌单之外，没什么优势，而且不支持歌词。Github Pages 播放器未来也会支持自定义歌单（存储在 cookies）
+> mStream 适合在本地维护自定义歌单。
 
