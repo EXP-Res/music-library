@@ -1,107 +1,79 @@
 name: Update Music List
+
 on:
   push:
     branches:
       - custom
   workflow_dispatch:
-    branches:
-      - custom
+
+concurrency:
+  group: update-music-list
+
+permissions:
+  contents: write
+  pages: write
 
 jobs:
   update_music_list:
     runs-on: ubuntu-latest
-    # 当仓库隶属组织时，赋予流水线“写权限”以便提交变更
-    permissions:
-      contents: write
 
     steps:
-    - name: Checkout repository (custom branch)
-      uses: actions/checkout@v3
-      with:
-        ref: custom
-        fetch-depth: 1
-        token: ${{ secrets.GITHUB_TOKEN }}
-
-    - name: Disk usage (before)
-      run: |
-        df -h
-        du -h -d 2 "$GITHUB_WORKSPACE" | sort -h | tail -n 30 || true
-        du -sh ~/.cache/pip || true
-
-    - name: Free space
+    - name: Free space before checkout
       run: |
         sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc || true
         sudo apt-get clean || true
         df -h
 
-    - name: Set up Python
-      uses: actions/setup-python@v2
+    - name: Checkout repository (custom branch)
+      uses: actions/checkout@v7
       with:
-        python-version: 3.9
+        ref: custom
+        fetch-depth: 1
+
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
 
     - name: Install dependencies
       run: python -m pip install --no-cache-dir -r py/requirements.txt
 
-    - name: Run update_music_list.py
-      run: |
-        python py/gen_music_list.py -i "${{ vars.ignores }}"
-#        export ignores="铃声,经典老歌,苗苗,苏乔,纯音乐,其他,茗记,高达,犬夜叉,死神,宫崎骏,倚天屠龙记,从零,高达,一念永恒,见或不见,羁绊,求婚,分飞,生日,鹿鼎记,义海豪情,东成西就,步步惊心,爸爸,那些年,东城西就,女孩,生日,张子枫,旧戏,泰坦,封神演义,Kotoko,ユナイト,哀と悲,失落之塔,半生雪,吹灭小山河,混沌,尘劫,3月9日,萱草花,大时代,爱情公寓,永别京华,红尘,粗面鱼腩,笼,吴观辰,林一"
-#        python py/gen_music_list.py -i "${ignores}"
+    - name: Generate music catalog
+      env:
+        MUSIC_IGNORES: ${{ vars.ignores }}
+      run: python py/gen_music_list.py --ignores="$MUSIC_IGNORES"
 
-    - name: Check for changes
-      id: changes
+    - name: Publish catalog to master
+      shell: bash
       run: |
-        if git diff --name-only | grep -q "music_list_"; then
-          echo "has_changes=true" >> "$GITHUB_OUTPUT"
-          LATEST_JSON=$(ls -t static/music_list_*.json 2>/dev/null | head -1)
-          echo "json_file=$LATEST_JSON" >> "$GITHUB_OUTPUT"
-        else
-          echo "has_changes=false" >> "$GITHUB_OUTPUT"
+        shopt -s nullglob
+        catalogs=(static/music_list_*.json)
+        if (( ${#catalogs[@]} != 1 )); then
+          echo "::error::Expected one generated music catalog, found ${#catalogs[@]}."
+          exit 1
         fi
 
-    - name: Copy changed files to master and commit
-      if: steps.changes.outputs.has_changes == 'true'
-      run: |
-        # 保存生成的文件
-        LATEST_JSON="${{ steps.changes.outputs.json_file }}"
-        
-        # 保存新歌单的相关文件到临时目录
-        TEMP_DIR="/tmp/files_to_commit"
-        mkdir -p $TEMP_DIR
-        cp "$LATEST_JSON" "$TEMP_DIR/"
-        cp js/player.js "$TEMP_DIR/"
-        
-        # 配置 git 使用 token 认证
-        git config --global user.email "action@github.com"
-        git config --global user.name "GitHub Action"
-        git config --global credential.helper store
-        echo "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com" > ~/.git-credentials
-        
-        # 撤回 custom 分支的所有修改（Github Page 设置在 master，custom 的变更没有意义）
-        git reset --hard HEAD
-        
-        # 获取 master 分支信息
-        git fetch origin master:master --depth 1
-        
-        # 切换到 master 分支
-        git checkout master
-        
-        # 删除 master 上所有旧的 music_list 文件
-        rm -f static/music_list_*.json 2>/dev/null || true
-        
-        # 确保目录存在
-        mkdir -p static js
-        
-        # 从临时目录复制新文件（即新歌单的相关文件复制到 master）
-        cp "$TEMP_DIR/$(basename $LATEST_JSON)" static/
-        cp "$TEMP_DIR/player.js" js/
-        
-        # 提交并推送（master 需要关闭分支保护规则才能推送）
-        git add static/music_list_*.json js/player.js
-        if ! git diff --cached --quiet; then
-          git commit -m "Update music list from custom branch"
-          git push origin master
-          echo "✓ Changes pushed to master branch"
-        else
-          echo "✓ No changes to commit"
+        catalog="${catalogs[0]}"
+        if ! grep -Fq "\"./$catalog\"" js/player.js; then
+          echo "::error::Player configuration does not point to $catalog."
+          exit 1
         fi
+
+        git fetch --no-tags --depth=1 origin master
+        publish_dir=$(mktemp -d "$RUNNER_TEMP/catalog-publish.XXXXXX")
+        git worktree add --detach "$publish_dir" FETCH_HEAD
+
+        rm -f "$publish_dir"/static/music_list_*.json
+        cp "$catalog" "$publish_dir/static/"
+        cp js/player.js "$publish_dir/js/player.js"
+
+        git -C "$publish_dir" add -A -- 'static/music_list_*.json' js/player.js
+        if ! git -C "$publish_dir" diff --cached --quiet; then
+          git -C "$publish_dir" -c user.email="action@github.com" -c user.name="GitHub Action" commit -m "Update music list from custom branch"
+          git -C "$publish_dir" push origin HEAD:refs/heads/master
+        fi
+
+    - name: Request GitHub Pages build
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
