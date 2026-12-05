@@ -1923,11 +1923,11 @@
                 "artist": "卓文萱",
                 "album": "更多好听音乐请访问520music.com",
                 "url": "https://raw.githubusercontent.com/EXP-Res/music-library/custom/static/歌手专辑/卓文萱 - LaLaLa爱情密码.mp3",
-                "pic": "",
+                "pic": "https://raw.githubusercontent.com/EXP-Res/music-library/custom/static/歌手专辑/卓文萱 - LaLaLa爱情密码.jpg",
                 "lyric": "https://raw.githubusercontent.com/EXP-Res/music-library/custom/static/歌手专辑/卓文萱 - LaLaLa爱情密码.lrc",
                 "source": "local",
                 "url_id": "e825a8919f551643496a56ceaa8b0037",
-                "pic_id": "",
+                "pic_id": "e825a8919f551643496a56ceaa8b0037",
                 "lyric_id": "e825a8919f551643496a56ceaa8b0037"
             },
             {
@@ -5933,6 +5933,19 @@
                 "url_id": "d891bb1bec25774479dabf9f731a36f6",
                 "pic_id": "",
                 "lyric_id": ""
+            },
+            {
+                "id": "32dd74fa05aa00652bc342a05d267756",
+                "name": "浅影阿 - 不谓侠",
+                "artist": "浅影阿",
+                "album": "",
+                "url": "https://raw.githubusercontent.com/EXP-Res/music-library/custom/static/翻唱/浅影阿/浅影阿 - 不谓侠.mp3",
+                "pic": "",
+                "lyric": "https://raw.githubusercontent.com/EXP-Res/music-library/custom/static/翻唱/浅影阿/浅影阿 - 不谓侠.lrc",
+                "source": "local",
+                "url_id": "32dd74fa05aa00652bc342a05d267756",
+                "pic_id": "",
+                "lyric_id": "32dd74fa05aa00652bc342a05d267756"
             },
             {
                 "id": "ffe09f9fe5477fa791170dae29e0624b",
