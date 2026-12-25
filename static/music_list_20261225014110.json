@@ -4453,6 +4453,19 @@
                 "lyric_id": "925da5955894b1a089d325c086f9defc"
             },
             {
+                "id": "e09dba35cb9d9999bccfdbdc79273b10",
+                "name": "杨千嬅 - 情不自控",
+                "artist": "杨千嬅",
+                "album": "AI",
+                "url": "https://raw.githubusercontent.com/EXP-Res/music-library/custom/static/流行/杨千嬅 - 情不自控.mp3",
+                "pic": "https://raw.githubusercontent.com/EXP-Res/music-library/custom/static/流行/杨千嬅 - 情不自控.jpg",
+                "lyric": "https://raw.githubusercontent.com/EXP-Res/music-library/custom/static/流行/杨千嬅 - 情不自控.lrc",
+                "source": "local",
+                "url_id": "e09dba35cb9d9999bccfdbdc79273b10",
+                "pic_id": "e09dba35cb9d9999bccfdbdc79273b10",
+                "lyric_id": "e09dba35cb9d9999bccfdbdc79273b10"
+            },
+            {
                 "id": "2458c985053990f83e272f3a016e911a",
                 "name": "汪苏泷 - 万有引力",
                 "artist": "汪苏泷",
