@@ -3155,7 +3155,7 @@
             {
                 "id": "6a9277d92ea1a69977f901677ef90f9f",
                 "name": "梁静茹 - 情歌",
-                "artist": "梁静茹",
+                "artist": "",
                 "album": "",
                 "url": "https://raw.githubusercontent.com/EXP-Res/music-library/custom/static/歌手专辑/梁静茹 - 情歌.MP3",
                 "pic": "https://raw.githubusercontent.com/EXP-Res/music-library/custom/static/歌手专辑/梁静茹 - 情歌.jpg",
@@ -3983,6 +3983,19 @@
                 "url_id": "55594d4b20615ebd0a44ef83d4495f14",
                 "pic_id": "55594d4b20615ebd0a44ef83d4495f14",
                 "lyric_id": "55594d4b20615ebd0a44ef83d4495f14"
+            },
+            {
+                "id": "85faa999da705da80425bce7dfff498f",
+                "name": "陈小春 - 白日梦醒",
+                "artist": "陈小春",
+                "album": "",
+                "url": "https://raw.githubusercontent.com/EXP-Res/music-library/custom/static/歌手专辑/陈小春 - 白日梦醒.MP3",
+                "pic": "https://raw.githubusercontent.com/EXP-Res/music-library/custom/static/歌手专辑/陈小春 - 白日梦醒.jpg",
+                "lyric": "https://raw.githubusercontent.com/EXP-Res/music-library/custom/static/歌手专辑/陈小春 - 白日梦醒.lrc",
+                "source": "local",
+                "url_id": "85faa999da705da80425bce7dfff498f",
+                "pic_id": "85faa999da705da80425bce7dfff498f",
+                "lyric_id": "85faa999da705da80425bce7dfff498f"
             },
             {
                 "id": "3d28fd77ac4c4ac93d77bb1b5503dbfb",
